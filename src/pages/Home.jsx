@@ -47,7 +47,7 @@ const Home = () => {
         fetchJobs()
     }, [])
 
-    const filteredJobs = query !== "" ? jobs.filter(job => job.title.toLowerCase().includes(query.toLowerCase())) : jobs
+    const filteredJobs = query !== "" ? jobs?.filter(job => job.title.toLowerCase().includes(query.toLowerCase())) : jobs
 
     return (
         <>
@@ -63,8 +63,8 @@ const Home = () => {
                 </div>}
                 {!loading && error && <p>Failed to fetch jobs</p>}
                 <div className="row">
-                    {!loading && !error && filteredJobs.length === 0 && <p>No jobs found.</p>}
-                    {!loading && !error && filteredJobs.length > 0 && filteredJobs.map(job => <div key={job._id} className="col-md-4 mb-2">
+                    {!loading && !error && filteredJobs?.length === 0 && <p>No jobs found.</p>}
+                    {!loading && !error && filteredJobs?.length > 0 && filteredJobs?.map(job => <div key={job._id} className="col-md-4 mb-2">
                         <div class="card">
                             <div class="card-body p-4">
                                 <h4>{job?.title}</h4>
